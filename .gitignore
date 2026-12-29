@@ -2,21 +2,25 @@
 /target
 
 # Python
-__pycache__
-.pytest_cache
-*.pyc
-venv
-venv3*
-env
-vscode-venv
-.mypy_cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+venv3*/
+env/
+vscode-venv/
 
 # Dist and build directories
-dist
-build
-static
-*.egg-info
+dist/
+build/
+static/
+*.egg-info/
+python/simple_rsync/*.so
+python/simple_rsync/*.pyd
 
 # Project specific
 /data
-.vscode
+.vscode/

@@ -1,2 +1,79 @@
 [build-system]
-requires = ["setuptools>=41.0.0", "wheel", "setuptools_rust>=0.10.2"]
+requires = ["maturin>=1.7,<2.0", "cmake>=3.18"]
+build-backend = "maturin"
+
+[project]
+name = "simple-rsync"
+dynamic = ["version"]
+description = "Simple Python interface for librsync"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "crates/librsync-sys/librsync/COPYING"]
+authors = [{ name = "Yavor Atov", email = "yavor.atov@gmail.com" }]
+requires-python = ">=3.10"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Implementation :: CPython",
+    "Programming Language :: Python :: Implementation :: PyPy",
+    "Programming Language :: Rust",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/YAtOff/simple-rsync"
+Repository = "https://github.com/YAtOff/simple-rsync"
+Issues = "https://github.com/YAtOff/simple-rsync/issues"
+
+[project.optional-dependencies]
+cli = ["click>=8.0"]
+
+[dependency-groups]
+dev = [
+    "click>=8.0",
+    "cmake>=3.18",
+    "maturin>=1.7,<2.0",
+    "mypy>=1.14",
+    "pytest>=8.0",
+    "ruff>=0.9",
+]
+
+[tool.maturin]
+python-source = "python"
+module-name = "simple_rsync._simple_rsync"
+features = ["pyo3/extension-module"]
+include = [{ path = "crates/librsync-sys/**/*", format = "sdist" }]
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "Cargo.lock" },
+    { file = "src/**/*.rs" },
+    { file = "crates/librsync-sys/Cargo.toml" },
+    { file = "crates/librsync-sys/build.rs" },
+    { file = "crates/librsync-sys/src/**/*.rs" },
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["python"]
+extend-exclude = ["crates/librsync-sys/librsync"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+strict = true
+files = ["python", "tests"]
